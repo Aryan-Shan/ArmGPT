@@ -1,0 +1,10 @@
+graph LR
+    F0[Frame 0: Base] -->|A1_0: Base Yaw| F1[Frame 1: Shoulder]
+    F1 -->|A2_1: Shoulder Pitch| F2[Frame 2: Elbow]
+    F2 -->|A3_2: Elbow Pitch| F3[Frame 3: Wrist]
+    F3 -->|Aee_3: Translation| FEE[Frame EE: Gripper Tip]
+    
+    classDef frame fill:#d9edf7,stroke:#31708f,stroke-width:2px;
+    classDef transform fill:#dff0d8,stroke:#3c763d,stroke-width:2px;
+    class F0,F1,F2,F3,FEE frame;
+    

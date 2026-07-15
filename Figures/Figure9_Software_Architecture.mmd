@@ -1,0 +1,11 @@
+graph TD
+    main[python/main.py: Loop & Keypresses] -->|Imports| config[python/config.py: Constants]
+    main -->|Commands| serial[python/serial_controller.py: RobotSerial]
+    main -->|Evaluates| kinematics[python/kinematics/__init__.py]
+    subgraph python/kinematics/ package
+        kinematics --> fk[fk.py: Forward Kinematics DH]
+        kinematics --> traj[trajectory.py: Cubic Splines]
+    end
+    fk -->|Imports| config
+    traj -->|Imports| config
+    

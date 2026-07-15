@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    actor Operator
+    participant Host as Python Host
+    participant MCU as Arduino MCU
+    participant Actuator as RC Servos
+    
+    Operator->>Host: Press Arrow/W/S/A/D keys
+    Host->>Host: Increment angle & clamp to config limits
+    Host->>Host: Check if package matches last_packet
+    Note over Host: Suppresses redundant packages
+    Host->>MCU: Transmit "base,arm1,arm2,gripper\n" via UART
+    MCU->>MCU: Buffer check & readStringUntil('\n')
+    MCU->>MCU: Parse CSV using sscanf()
+    MCU->>MCU: Secondary constrain() limit checks
+    MCU->>Actuator: Servo.write(angle) -> Hardware PWM
+    Note over Actuator: Link reaches coordinate
+    

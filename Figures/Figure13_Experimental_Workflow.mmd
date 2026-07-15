@@ -1,0 +1,17 @@
+graph TD
+    subgraph Data Acquisition
+        E1[1. Joint Repeatability: 20 cycles] -->|Log measured angles| CSV1[joint_repeatability.csv]
+        E2[2. EE Repeatability: 20 marks] -->|Log marked coordinates| CSV2[ee_repeatability.csv]
+        E3[3. Comm Latency: run_latency_test] -->|Auto-logs delay| Latency[Latency stats printed]
+        E4[4. Motion Accuracy: steps] -->|Log actual angles| CSV3[motion_accuracy.csv]
+        E5[5. Payload Stability: weight test] -->|Log stability status| CSV4[payload_test.csv]
+    end
+    subgraph Statistical Evaluation
+        CSV1 --> PE[process_experiments.py]
+        CSV2 --> PE
+        CSV3 --> PE
+        CSV4 --> PE
+    end
+    PE -->|Calculates repeatability & stddev| Plots[Figures/Experiments/ plots]
+    PE -->|Fills validation metrics| Rep[Documentation/experimental_validation.md]
+    

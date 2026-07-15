@@ -1,0 +1,16 @@
+graph TD
+    subgraph Host PC
+        UI[Keyboard UI] --> FK[FK Calculator]
+        FK --> TP[Trajectory Planner]
+        TP --> SC[Serial Controller]
+    end
+    subgraph Arduino Microcontroller
+        SR[Serial Receiver] --> SP[sscanf Parser]
+        SP --> CL[Constrain Limit]
+        CL --> PWM[PWM Servo Driver]
+    end
+    SC <-->|USB-UART 115200 Baud| SR
+    PWM -->|50Hz Signal| Servos[4x RC Servos]
+    Power[5V/6V External Supply] -.->|Direct Power| Servos
+    Power -.->|Common Ground| Arduino
+    

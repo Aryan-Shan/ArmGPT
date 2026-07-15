@@ -5,7 +5,20 @@ from serial_controller import RobotSerial
 from config import *
 
 
-robot = RobotSerial("COM6")   # CHANGE THIS
+try:
+    robot = RobotSerial("COM6")
+except Exception as e:
+    print(f"\n[WARNING] Failed to establish serial connection on COM6: {e}")
+    print("Troubleshooting Steps:")
+    print("  1. Verify the microcontroller is connected via USB.")
+    print("  2. Ensure the COM port is correct. Change the port string in python/main.py if necessary.")
+    print("  3. Close any conflicting applications (like the Arduino IDE Serial Monitor) using the port.")
+    print("\n[INFO] Starting in Simulator Mode. Commands will output to the console but will not write to physical hardware.")
+    class DummyRobot:
+        def send(self, base, arm1, arm2, gripper):
+            pass
+    robot = DummyRobot()
+
 
 
 base = 90
@@ -14,7 +27,8 @@ arm2 = 90
 gripper = 120
 
 
-def clamp(value, minimum, maximum):
+def clamp(value: float, minimum: float, maximum: float) -> float:
+    """Clamps a numeric value between a minimum and maximum boundary."""
     return max(minimum, min(maximum, value))
 
 
