@@ -1,30 +1,17 @@
-# Workspace Analysis and Volumetric Characterization of a 4-Axis Spatial Robotic Manipulator
+# Technical Report: Reachable Workspace Volumetric Analysis
 
-**Authors:** Senior Research Engineer, Robotics Innovations Lab  
-**Institution:** Submitted to the Robotics Innovations Lab, Indian Institute of Science (IISc)  
-**Date:** July 15, 2026  
-
----
-
-### Abstract
-This paper presents a rigorous workspace analysis and volumetric characterization of a 4-axis spatial robotic manipulator. Utilizing the validated Denavit-Hartenberg (DH) forward kinematics model, we perform high-density joint-space sampling to generate a 3D point cloud of the reachable workspace. We calculate the maximum and minimum spatial reaches, maximum horizontal reach, and vertical boundaries. To characterize the workspace volume, we compare three bounding structures: the Bounding Box, the Convex Hull, and a Voxelized Grid (5 mm resolution). The analysis reveals significant internal concavities and void zones, leading to a voxelized volume of $9.6070\text{ Liters}$ compared to a convex hull volume of $58.3997\text{ Liters}$. Singularity configurations and self-collision boundaries are analyzed, and key engineering recommendations for structural mounting and trajectory generation are presented.
-
----
-
-## I. Introduction
-The characterization of a robotic manipulator's reachable workspace is fundamental to path planning, collision avoidance, and task allocation. In spatial manipulators, the geometry of the workspace is dictated by joint limits, link offsets, and joint axes orientations. 
-
-This paper evaluates a 4-axis robotic arm configured with one yaw joint (Base) and two pitch joints (Shoulder and Elbow) followed by a rigid gripper end-effector offset. While joint-space teleoperation permits manual positioning, translating these bounds into Cartesian task space is required for trajectory execution. We present an analytical mapping from joint coordinates to Cartesian space and evaluate the spatial volume reachable by the end-effector tip.
+## I. Purpose
+The purpose of this report is to evaluate the spatial reach limits and compute the physical workspace volume of the 4-axis robotic arm. Identifying the boundary envelopes, singular orientations, and ground clearance limits is critical for collision avoidance, path planning, and manipulator workspace design.
 
 ---
 
 ## II. Kinematic Parameters and Link Specification
 The link lengths and coordinate configurations of the manipulator are defined in the project's configuration file ([config.py](file:///c:/Users/aryan/Desktop/ArmGPT/python/config.py)). The nominal link lengths used for this workspace characterization are:
-*   **Base Height ($d_1$):** $100.0\text{ mm}$ (ground mounting plane to shoulder pitch axis)
-*   **Upper Arm Length ($a_2$):** $120.0\text{ mm}$ (shoulder pitch axis to elbow pitch axis)
-*   **Forearm Length ($a_3$):** $120.0\text{ mm}$ (elbow pitch axis to gripper mounting base)
-*   **Gripper Length ($a_4$):** $50.0\text{ mm}$ (gripper mounting base to finger tips)
-*   **Total Extensible Forearm Length ($a_{34} = a_3 + a_4$):** $170.0\text{ mm}$
+*   **Base Height ($d_1$):** $70.0\text{ mm}$ (ground mounting plane to shoulder pitch axis)
+*   **Upper Arm Length ($a_2$):** $68.0\text{ mm}$ (shoulder pitch axis to elbow pitch axis)
+*   **Forearm Length ($a_3$):** $68.0\text{ mm}$ (elbow pitch axis to gripper mounting base)
+*   **Gripper Length ($a_4$):** $40.0\text{ mm}$ (gripper mounting base to finger tips)
+*   **Total Extensible Forearm Length ($a_{34} = a_3 + a_4$):** $108.0\text{ mm}$
 
 The joint operational boundaries are:
 *   **Base Servo ($\text{servo\_base}$):** $0^\circ \le \theta_{1,\text{servo}} \le 180^\circ$ (corresponds to DH yaw $\theta_1 \in [-90^\circ, 90^\circ]$)
@@ -70,18 +57,18 @@ The numerical results of the workspace analysis are summarized in Table I.
 ### Table I: Workspace Performance Metrics
 | Metric Parameter | Value (Metric) | Description / Boundary Origin |
 | :--- | :--- | :--- |
-| **Max Spatial Reach ($R_{\max}$)** | $390.00\text{ mm}$ | From base coordinate origin $(0, 0, 0)$ |
-| **Min Spatial Reach ($R_{\min}$)** | $138.92\text{ mm}$ | From base coordinate origin $(0, 0, 0)$ |
-| **Max Kinematic Reach** | $290.00\text{ mm}$ | From shoulder coordinate center $(0, 0, d_1)$ |
-| **Min Kinematic Reach** | $208.09\text{ mm}$ | From shoulder coordinate center $(0, 0, d_1)$ |
-| **Max Horizontal Reach ($R_{xy,\max}$)** | $290.00\text{ mm}$ | Maximum projection radius in $X\text{-}Y$ plane |
+| **Max Spatial Reach ($R_{\max}$)** | $246.00\text{ mm}$ | From base coordinate origin $(0, 0, 0)$ |
+| **Min Spatial Reach ($R_{\min}$)** | $77.90\text{ mm}$ | From base coordinate origin $(0, 0, 0)$ |
+| **Max Kinematic Reach** | $176.00\text{ mm}$ | From shoulder coordinate center $(0, 0, d_1)$ |
+| **Min Kinematic Reach** | $127.62\text{ mm}$ | From shoulder coordinate center $(0, 0, d_1)$ |
+| **Max Horizontal Reach ($R_{xy,\max}$)** | $176.00\text{ mm}$ | Maximum projection radius in $X\text{-}Y$ plane |
 | **Min Horizontal Reach ($R_{xy,\min}$)** | $0.00\text{ mm}$ | Minimum projection radius in $X\text{-}Y$ plane |
-| **Max Reachable Height ($Z_{\max}$)** | $390.00\text{ mm}$ | Maximum vertical reach (occurs when arm points straight up) |
-| **Min Reachable Height ($Z_{\min}$)** | $-70.00\text{ mm}$ | Lowest vertical point (extends below mounting plane) |
-| **Workspace Bounding Box** | $X \in [-170, 290]\text{ mm}$<br>$Y \in [-290, 290]\text{ mm}$<br>$Z \in [-70, 390]\text{ mm}$ | Enclosing cartesian coordinate limits |
-| **Bounding Box Volume** | $122.7280\text{ Liters}$ | $1.2273 \times 10^8\text{ mm}^3$ |
-| **Convex Hull Volume** | $58.3997\text{ Liters}$ | $5.8400 \times 10^7\text{ mm}^3$ |
-| **Voxelized Workspace Volume** | **$9.6070\text{ Liters}$** | $9.6070 \times 10^6\text{ mm}^3$ ($5\text{ mm}$ voxel size) |
+| **Max Reachable Height ($Z_{\max}$)** | $246.00\text{ mm}$ | Maximum vertical reach (occurs when arm points straight up) |
+| **Min Reachable Height ($Z_{\min}$)** | $-38.00\text{ mm}$ | Lowest vertical point (extends below mounting plane) |
+| **Workspace Bounding Box** | $X \in [-108, 176]\text{ mm}$<br>$Y \in [-176, 176]\text{ mm}$<br>$Z \in [-38, 246]\text{ mm}$ | Enclosing cartesian coordinate limits |
+| **Bounding Box Volume** | $28.3909\text{ Liters}$ | $2.8391 \times 10^7\text{ mm}^3$ |
+| **Convex Hull Volume** | $13.4638\text{ Liters}$ | $1.3464 \times 10^7\text{ mm}^3$ |
+| **Voxelized Workspace Volume** | **$5.3550\text{ Liters}$** | $5.3550 \times 10^6\text{ mm}^3$ ($5\text{ mm}$ voxel size) |
 
 ### Workspace Projections Discussion
 The generated workspace figures are saved in [Figures/Workspace/](file:///c:/Users/aryan/Desktop/ArmGPT/Figures/Workspace/):
@@ -96,11 +83,11 @@ The generated workspace figures are saved in [Figures/Workspace/](file:///c:/Use
 
 ### A. Singularities
 Kinematic singularities occur when the Jacobian matrix ($J(q)$) loses rank, meaning the robot loses degrees of freedom in certain directions.
-1.  **Elbow Extension (Outer Boundary Singularity):** Occurs when the elbow is fully extended ($\theta_3 = 0^\circ$). The arm cannot move radially outward. This defines the maximum kinematic reach boundary ($290.00\text{ mm}$).
+1.  **Elbow Extension (Outer Boundary Singularity):** Occurs when the elbow is fully extended ($\theta_3 = 0^\circ$). The arm cannot move radially outward. This defines the maximum kinematic reach boundary ($176.00\text{ mm}$).
 2.  **Base Alignment Singularity:** Occurs when the joint axes of the shoulder and elbow align with the base yaw rotation axis. If the shoulder and elbow bend such that the end-effector lies directly on the base vertical axis $Z_0$ ($X = 0, Y = 0$), the base joint yaw rotation results in zero spatial velocity of the end-effector. The robot loses the ability to move in the horizontal plane along directions orthogonal to the arm orientation.
 
 ### B. Void Regions and Bounding Limits
-*   **Hollow Inner Core:** The minimum kinematic reach from the shoulder is $208.09\text{ mm}$. This inner boundary is dictated by joint limits: the shoulder pitch limit of $90^\circ$ and the elbow pitch limit of $180^\circ$ prevent the arm from folding completely back to the shoulder joint center.
+*   **Hollow Inner Core:** The minimum kinematic reach from the shoulder is $127.62\text{ mm}$. This inner boundary is dictated by joint limits: the shoulder pitch limit of $90^\circ$ and the elbow pitch limit of $180^\circ$ prevent the arm from folding completely back to the shoulder joint center.
 *   **Angular Sweeping Void:** Because the base joint is limited to $[0^\circ, 180^\circ]$, the rear half-space ($X < 0$) is only reachable when the arm links pitch backward. Consequently, the workspace is a half-wedge.
 
 ---
@@ -108,11 +95,11 @@ Kinematic singularities occur when the Jacobian matrix ($J(q)$) loses rank, mean
 ## VI. Engineering Implications and Recommendations
 
 1.  **Mounting Elevation to Avoid Table Collisions:**
-    The workspace minimum height is $Z_{\min} = -70.00\text{ mm}$ (occurring when the shoulder is horizontal, $\theta_2 = 0^\circ$, and the elbow is fully bent down, $\theta_3 = -90^\circ$). If the robot is mounted directly on a flat workspace surface (e.g., table), attempting to command this configuration will lead to a high-force collision with the surface. 
-    *   **Recommendation:** Elevate the base of the robot using a structural riser column of height **$h \ge 75.0\text{ mm}$** to allow collision-free movement throughout the entire joint space.
+    The workspace minimum height is $Z_{\min} = -38.00\text{ mm}$ (occurring when the shoulder is horizontal, $\theta_2 = 0^\circ$, and the elbow is fully bent down, $\theta_3 = -90^\circ$). If the robot is mounted directly on a flat workspace surface (e.g., table), attempting to command this configuration will lead to a high-force collision with the surface. 
+    *   **Recommendation:** Elevate the base of the robot using a structural riser column of height **$h \ge 40.0\text{ mm}$** to allow collision-free movement throughout the entire joint space.
 2.  **Workspace Volumetric Efficiency:**
-    The voxelized volume ($9.6070\text{ L}$) is only **$7.83\%$** of the bounding box volume ($122.7280\text{ L}$) and **$16.45\%$** of the convex hull volume ($58.3997\text{ L}$). This indicates a highly sparse workspace with large void areas. 
+    The voxelized volume ($5.3550\text{ L}$) is **$18.86\%$** of the bounding box volume ($28.3909\text{ L}$) and **$39.77\%$** of the convex hull volume ($13.4638\text{ L}$). This indicates a highly sparse workspace with large void areas. 
     *   **Recommendation:** Avoid using bounding-box or convex-hull algorithms for path planning or collision detection, as they will cause massive over-approximations of the workspace. A voxel or distance-field based check is required for real-time safety.
 3.  **Torque Leverage and Static Loading:**
-    The maximum horizontal reach of $290.00\text{ mm}$ occurs when the arm is fully horizontal. In this configuration, the gravity loading on the shoulder joint is maximized.
-    *   **Recommendation:** When writing trajectory generation software, limit the velocity/acceleration when operating near the outer horizontal boundary ($R_{xy} \ge 250\text{ mm}$) to prevent shoulder servo motor stall and gear fatigue.
+    The maximum horizontal reach of $176.00\text{ mm}$ occurs when the arm is fully horizontal. In this configuration, the gravity loading on the shoulder joint is maximized.
+    *   **Recommendation:** When writing trajectory generation software, limit the velocity/acceleration when operating near the outer horizontal boundary ($R_{xy} \ge 150\text{ mm}$) to prevent shoulder servo motor stall and gear fatigue.

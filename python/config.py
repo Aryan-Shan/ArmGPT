@@ -22,7 +22,7 @@ LOOP_DELAY = 0.02
 
 # Physical Link Dimensions (in mm)
 # Adjust these values based on actual physical measurements
-LINK_BASE_HEIGHT = 100.0   # d1: Ground to Shoulder Joint center
-LINK_UPPER_ARM = 120.0     # a2: Shoulder Joint to Elbow Joint center
-LINK_FOREARM = 120.0       # a3: Elbow Joint to Gripper Base center
-LINK_GRIPPER = 50.0        # a4: Gripper Base to End-Effector Tip
+LINK_BASE_HEIGHT = 70.0    # d1: Ground to Shoulder Joint center
+LINK_UPPER_ARM = 68.0      # a2: Shoulder Joint to Elbow Joint center
+LINK_FOREARM = 68.0        # a3: Elbow Joint to Gripper Base center
+LINK_GRIPPER = 40.0        # a4: Gripper Base to End-Effector Tip

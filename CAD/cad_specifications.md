@@ -6,10 +6,10 @@ This document provides the mechanical engineering specifications, dimension stan
 
 ## I. Mechanical Design and Link Lengths
 The physical links are designed to be fabricated via 3D printing (PLA/PETG) or CNC laser cutting (acrylic). The nominal dimensions are:
-*   **Base Height ($d_1$):** $100.0\text{ mm}$ (distance from table mounting to shoulder axis center).
-*   **Upper Arm Link ($a_2$):** $120.0\text{ mm}$ (center-to-center hinge pin distance).
-*   **Forearm Link ($a_3$):** $120.0\text{ mm}$ (center-to-center hinge pin distance).
-*   **Gripper Offset ($a_4$):** $50.0\text{ mm}$ (wrist joint pivot center to finger contact tips).
+*   **Base Height ($d_1$):** $70.0\text{ mm}$ (distance from table mounting to shoulder axis center).
+*   **Upper Arm Link ($a_2$):** $68.0\text{ mm}$ (center-to-center hinge pin distance).
+*   **Forearm Link ($a_3$):** $68.0\text{ mm}$ (center-to-center hinge pin distance).
+*   **Gripper Offset ($a_4$):** $40.0\text{ mm}$ (wrist joint pivot center to finger contact tips).
 
 Refer to the dimensioned link drawings saved in this directory:
 1.  **Base Riser:** [Drawing1_Base_Riser.pdf](file:///c:/Users/aryan/Desktop/ArmGPT/CAD/Drawing1_Base_Riser.pdf) / [Drawing1_Base_Riser.svg](file:///c:/Users/aryan/Desktop/ArmGPT/CAD/Drawing1_Base_Riser.svg)

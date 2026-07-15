@@ -25,10 +25,10 @@ The system follows a distributed Hardware-in-the-Loop (HIL) partitioned control 
 
 ### A. Mechanical Design
 The manipulator is a 3-DOF spatial articulated chain with a double-shear structural layout that minimizes torsion.
-*   **Base Height ($d_1$):** $100.0\text{ mm}$
-*   **Upper Arm ($a_2$):** $120.0\text{ mm}$
-*   **Forearm ($a_3$):** $120.0\text{ mm}$
-*   **Gripper ($a_4$):** $50.0\text{ mm}$
+*   **Base Height ($d_1$):** $70.0\text{ mm}$
+*   **Upper Arm ($a_2$):** $68.0\text{ mm}$
+*   **Forearm ($a_3$):** $68.0\text{ mm}$
+*   **Gripper ($a_4$):** $40.0\text{ mm}$
 
 ### B. Electronics
 The Arduino board logic (5V) is powered via USB, while the servo actuators are powered by an external 5V/6V DC supply. A common ground connection is established between the Arduino and the external power supply to maintain signal reference.
@@ -54,10 +54,10 @@ Coordinate frame origins are established at each joint according to standard DH 
 ### Table I: Denavit-Hartenberg Parameter Table
 | Link $i$ | Joint Angle $\theta_i$ | Offset $d_i$ (mm) | Length $a_i$ (mm) | Twist $\alpha_i$ |
 | :---: | :---: | :---: | :---: | :---: |
-| **1** | $\theta_1$ | $100.0$ | $0$ | $+90^\circ$ |
-| **2** | $\theta_2$ | $0$ | $120.0$ | $0^\circ$ |
-| **3** | $\theta_3$ | $0$ | $120.0$ | $0^\circ$ |
-| **EE** | $0^\circ$ | $0$ | $50.0$ | $0^\circ$ |
+| **1** | $\theta_1$ | $70.0$ | $0$ | $+90^\circ$ |
+| **2** | $\theta_2$ | $0$ | $68.0$ | $0^\circ$ |
+| **3** | $\theta_3$ | $0$ | $68.0$ | $0^\circ$ |
+| **EE** | $0^\circ$ | $0$ | $40.0$ | $0^\circ$ |
 
 The general standard DH homogeneous transformation matrix from Frame $i$ to Frame $i-1$ is:
 
@@ -96,12 +96,12 @@ A grid search sampling routine with an angular step resolution of $\Delta\theta 
 *   $\theta_{2,\text{servo}} \in [0^\circ, 90^\circ]$
 *   $\theta_{3,\text{servo}} \in [0^\circ, 180^\circ]$
 
-Generating $115,351$ workspace coordinates, the shape is highly non-convex, containing a central hollow core (minimum reach $208.09\text{ mm}$ from shoulder) and angular void zones.
+Generating $115,351$ workspace coordinates, the shape is highly non-convex, containing a central hollow core (minimum reach $127.62\text{ mm}$ from shoulder) and angular void zones.
 
 ### Table II: Volumetric Comparison
 | Metric Metric | Bounding Box | Convex Hull | Voxel Grid (5mm) |
 | :--- | :---: | :---: | :---: |
-| **Volume (Liters)** | $122.73\text{ L}$ | $58.40\text{ L}$ | **$9.61\text{ L}$** |
+| **Volume (Liters)** | $28.39\text{ L}$ | $13.46\text{ L}$ | **$5.36\text{ L}$** |
 
 The voxel grid discretization provides the most realistic estimate because it accounts for the inner hollow regions of the workspace.
 

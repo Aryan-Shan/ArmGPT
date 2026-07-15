@@ -15,7 +15,7 @@ The robotic arm operates as a **3-DOF spatial revolute manipulator** with a grip
 ---
 
 ## III. Implementation
-*   **Link Lengths:** Riser = $100.0\text{ mm}$, Upper Arm = $120.0\text{ mm}$, Forearm = $120.0\text{ mm}$, Gripper = $50.0\text{ mm}$.
+*   **Link Lengths:** Riser = $70.0\text{ mm}$, Upper Arm = $68.0\text{ mm}$, Forearm = $68.0\text{ mm}$, Gripper = $40.0\text{ mm}$.
 *   **Fasteners:** Structural pivots are secured with M3 socket head cap screws passing through brass sleeve bushings inside the PLA brackets, locked using nylon-insert locknuts.
 *   **Actuators:**
     *   Base Yaw, Shoulder Pitch, Elbow Pitch: Dedicated MG996R metal-gear servos.
@@ -32,7 +32,7 @@ The robotic arm operates as a **3-DOF spatial revolute manipulator** with a grip
 
 ## V. Limitations
 1.  **Hobby Servo Gear Backlash:** The internal gear train of the MG996R servos exhibits $0.5^\circ$ to $1.2^\circ$ of backlash, causing end-effector positioning slop.
-2.  **Load Limits:** Structural flex and motor sags occur when payload mass exceeds $150\text{ g}$ at maximum reach ($250\text{ mm}$).
+2.  **Load Limits:** Structural flex and motor sags occur when payload mass exceeds $150\text{ g}$ at maximum reach ($176\text{ mm}$).
 3.  **Physical Link Interference:** The elbow pitch joint can collide with the upper arm link if driven beyond $180^\circ$.
 
 ---

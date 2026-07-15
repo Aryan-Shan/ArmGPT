@@ -11,15 +11,15 @@ This document compiles the formal system engineering parameters, actuator detail
 | **Manipulator Architecture** | Articulated Anthropomorphic (3R) | Yaw-Pitch-Pitch spatial chain + Gripper |
 | **Degrees of Freedom (DOF)** | 3 active positioning + 1 clamping | 3 spatial axes, 1 end-effector grasp |
 | **Active Joints** | Revolute (Hinge) | Rotary joints |
-| **Base Elevation Height ($d_1$)** | $100.0\text{ mm}$ | Ground surface to shoulder joint |
-| **Upper Arm Link Length ($a_2$)** | $120.0\text{ mm}$ | Hinge-to-hinge distance |
-| **Forearm Link Length ($a_3$)** | $120.0\text{ mm}$ | Hinge-to-wrist distance |
-| **End-Effector Length ($a_4$)** | $50.0\text{ mm}$ | Wrist to gripper fingertips center |
-| **Total Kinematic Reach** | $290.00\text{ mm}$ | Shoulder center to gripper tips |
-| **Peak Vertical Reach ($Z_{\max}$)** | $390.00\text{ mm}$ | Fully extended pointing upwards |
-| **Lowest Vertical Reach ($Z_{\min}$)** | $-70.00\text{ mm}$ | Swings below the base mounting plane |
-| **Workspace Volume (Voxel)** | **$9.6070\text{ Liters}$** | Estimated using 5mm grid discretization |
-| **Workspace Volume (Convex)** | $58.3997\text{ Liters}$ | Enclosing Convex Hull volume boundary |
+| **Base Elevation Height ($d_1$)** | $70.0\text{ mm}$ | Ground surface to shoulder joint |
+| **Upper Arm Link Length ($a_2$)** | $68.0\text{ mm}$ | Hinge-to-hinge distance |
+| **Forearm Link Length ($a_3$)** | $68.0\text{ mm}$ | Hinge-to-wrist distance |
+| **End-Effector Length ($a_4$)** | $40.0\text{ mm}$ | Wrist to gripper fingertips center |
+| **Total Kinematic Reach** | $176.00\text{ mm}$ | Shoulder center to gripper tips |
+| **Peak Vertical Reach ($Z_{\max}$)** | $246.00\text{ mm}$ | Fully extended pointing upwards |
+| **Lowest Vertical Reach ($Z_{\min}$)** | $-38.00\text{ mm}$ | Swings below the base mounting plane |
+| **Workspace Volume (Voxel)** | **$5.3550\text{ Liters}$** | Estimated using 5mm grid discretization |
+| **Workspace Volume (Convex)** | $13.4638\text{ Liters}$ | Enclosing Convex Hull volume boundary |
 | **Control Frequency** | $50\text{ Hz}$ ($20\text{ ms}$ loop delay) | Synchronized command updates |
 | **Communications Protocol** | Serial UART over USB | ASCII CSV format, 115200 Baud |
 
@@ -64,6 +64,6 @@ This document compiles the formal system engineering parameters, actuator detail
 ## IV. Known System Limitations
 
 1.  **Open-Loop Actuation:** The system relies on command position tracking. There is no encoder/potentiometer feedback loop from the servos to the Python host to correct for joint load errors or friction backlash.
-2.  **Payload Threshold:** Instability (joint vibration, link sag, and servo stall) occurs when the payload mass at full horizontal extension ($250\text{ mm}$) exceeds **$150\text{ grams}$**.
+2.  **Payload Threshold:** Instability (joint vibration, link sag, and servo stall) occurs when the payload mass at full horizontal extension ($176\text{ mm}$) exceeds **$150\text{ grams}$**.
 3.  **Communication Framing Gaps:** The ASCII serial framing does not implement cyclic error check sums (CRC-8/16). Communication channel noise could lead to parsing slips, which are blocked only by Arduino-level safety constraints.
-4.  **Table Interface Safety:** Because the minimum physical reach height is $Z_{\min} = -70\text{ mm}$, table surface collisions occur unless the base mounting flange is elevated by at least $75\text{ mm}$ using a riser stand.
+4.  **Table Interface Safety:** Because the minimum physical reach height is $Z_{\min} = -38\text{ mm}$, table surface collisions occur unless the base mounting flange is elevated by at least $40\text{ mm}$ using a riser stand.

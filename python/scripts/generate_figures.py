@@ -41,10 +41,10 @@ def generate_figure1():
     ax.scatter(10, 4, color='black', s=80, zorder=5) # Wrist/Gripper base
     
     # Annotations
-    ax.text(5.2, 2.0, '$d_1 = 100$ mm', fontsize=10)
-    ax.text(6.0, 4.8, '$a_2 = 120$ mm', fontsize=10, color='blue')
-    ax.text(9.2, 5.2, '$a_3 = 120$ mm', fontsize=10, color='green')
-    ax.text(10.4, 3.8, '$a_4 = 50$ mm', fontsize=10, color='orange')
+    ax.text(5.2, 2.0, '$d_1 = 70$ mm', fontsize=10)
+    ax.text(6.0, 4.8, '$a_2 = 68$ mm', fontsize=10, color='blue')
+    ax.text(9.2, 5.2, '$a_3 = 68$ mm', fontsize=10, color='green')
+    ax.text(10.4, 3.8, '$a_4 = 40$ mm', fontsize=10, color='orange')
     
     ax.set_xlim(0, 12)
     ax.set_ylim(0, 8)
